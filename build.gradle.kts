@@ -126,16 +126,12 @@ tasks.validatePlugins {
 val sigstoreSigningEnabled =
     providers.environmentVariable("SIGSTORE_SIGN").orNull == "true"
 
-// The plugin defaults to `build/sigstore/<taskName>/`. The release workflow
-// collects jars and bundles from `build/libs`, so redirect the jar signatures
-// there. Only the pluginMaven task signs the jars; the marker publication signs
-// only a `pom-default.xml`, whose bundle name would collide with pluginMaven's
-// pom bundle in a shared directory — leave that one in its own default dir.
+// Bundles land in `build/sigstore/<taskName>/`. Reassigning `signatureDirectory`
+// here does NOT move them: the plugin derives each signature's output path when
+// it wires the publication, before this block runs, so a later reassignment is
+// silently ignored. The release workflow collects from the real directory instead.
 tasks.withType<dev.sigstore.sign.tasks.SigstoreSignFilesTask>().configureEach {
     enabled = sigstoreSigningEnabled
-    if (name == "sigstoreSignPluginMavenPublication") {
-        signatureDirectory = layout.buildDirectory.dir("libs")
-    }
 }
 
 // `publishPlugins` uploads to the Portal without pulling in the publication's
