@@ -79,21 +79,24 @@ jobs:
           persist-credentials: false
           ref: ${{ env.VERSION }}
 
-      # Replay guard: a re-pushed or moved tag must not re-publish. If a
-      # GitHub Release already exists for this tag, the version was already
-      # shipped — fail before touching the portal or signing anything.
+      # Replay guard: a re-pushed or moved tag must not re-publish. Existence
+      # of the Release is NOT the signal — release-please creates it (empty)
+      # before dispatching this workflow. Attached assets are: they only ever
+      # come from a completed publish, so their presence means "already shipped".
       - name: Guard against re-publish
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ inputs.tag || github.ref_name }}
+          REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          if gh release view "$VERSION" \
-              --repo "${{ github.repository }}" >/dev/null 2>&1; then
-            echo "::error::release $VERSION already exists — refusing to re-publish"
+          assets="$(gh release view "$VERSION" --repo "$REPO" \
+            --json assets -q '.assets | length' 2>/dev/null || echo 0)"
+          if [ "$assets" -gt 0 ]; then
+            echo "::error::release $VERSION already has $assets assets — refusing to re-publish"
             exit 1
           fi
-          echo "no existing release for $VERSION — proceeding"
+          echo "no published assets for $VERSION — proceeding"
 
       - uses: ./.github/actions/setup-jvm
         with:
@@ -191,11 +194,21 @@ jobs:
 
       # Attaches the signed jars and their .sigstore.json bundles so the
       # release is independently verifiable (OpenSSF Signed-Releases).
-      - name: Create GitHub Release
+      # release-please already created the Release (with its own notes) before
+      # dispatching this workflow, so attach to it. A manually pushed tag has
+      # no Release yet — create one then.
+      - name: Create or update GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VERSION: ${{ inputs.tag || github.ref_name }}
+          REPO: ${{ github.repository }}
         run: |
-          gh release create "$VERSION" --title "$VERSION" \
-            --notes-file notes.md --verify-tag \
-            artifacts/*.jar artifacts/*.sigstore.json
+          set -euo pipefail
+          if gh release view "$VERSION" --repo "$REPO" >/dev/null 2>&1; then
+            gh release upload "$VERSION" --repo "$REPO" \
+              artifacts/*.jar artifacts/*.sigstore.json
+          else
+            gh release create "$VERSION" --title "$VERSION" \
+              --notes-file notes.md --verify-tag \
+              artifacts/*.jar artifacts/*.sigstore.json
+          fi
