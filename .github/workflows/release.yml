@@ -122,14 +122,21 @@ jobs:
       # `if-no-files-found: error` only fires when the WHOLE path set is empty,
       # so the jars alone satisfied it while every bundle was missing — that is
       # how v0.4.0 and v0.4.1 shipped unsigned. Assert the pairing explicitly.
+      # sigstore-gradle writes `<jar>.sigstore.json` into
+      # `build/sigstore/<signTaskName>/`, not next to the jar; gather them into
+      # build/libs so jar and bundle travel together from here on.
       - name: Verify every jar has a Sigstore bundle
         run: |
           set -euo pipefail
           missing=0
           for jar in build/libs/*.jar; do
-            if [ ! -f "${jar}.sigstore.json" ]; then
+            bundle="$(find build/sigstore -type f \
+              -name "$(basename "$jar").sigstore.json" -print -quit)"
+            if [ -z "$bundle" ]; then
               echo "::error::no Sigstore bundle for ${jar}"
               missing=1
+            else
+              cp "$bundle" "${jar}.sigstore.json"
             fi
           done
           [ "$missing" -eq 0 ] || exit 1
