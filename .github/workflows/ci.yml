@@ -69,9 +69,11 @@ jobs:
     # those runs stay on the ephemeral GitHub-hosted VM. On push and on a
     # same-repo PR the expression falls through to the self-hosted labels.
     #
-    # `e2e-glci` deliberately stays GitHub-hosted: it needs Docker on the host,
-    # an arm64 glci build, and arm64 gitlab-runner images. Move it only once
-    # this job has proven the runner works.
+    # Host-tool linting lives in the GitHub-hosted `lint` job below instead:
+    # shellcheck, glci, and actionlint's Node/npm setup are not provisioned here.
+    # `e2e-glci` also stays GitHub-hosted for now: it needs Docker on the host
+    # and arm64 gitlab-runner images. Move it only once this job has proven the
+    # runner works.
     runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || fromJSON('["self-hosted", "Linux", "ARM64"]') }}
     permissions:
       contents: read
@@ -84,9 +86,6 @@ jobs:
       - uses: ./.github/actions/setup-jvm
         with:
           java-version: ${{ env.JAVA_VERSION }}
-
-      - name: ShellCheck
-        run: shellcheck e2e/run.sh e2e/run-docker.sh e2e/scenarios.sh e2e/scripts/*.sh
 
       # verify.sh is what proves the shard distribution is correct, so it gets
       # tested itself — against synthetic logs covering every way a plan can be wrong.
@@ -108,6 +107,27 @@ jobs:
       - name: Mutation-test the pure core
         run: bash e2e/scripts/mutation-test-core.sh
 
+      - run: ./gradlew check
+
+  # ── host-tool linting: stays on GitHub-hosted Ubuntu ───────────────────
+  # shellcheck, glci (x86_64), and actionlint's Node/npm setup are hosted
+  # tooling; this small job keeps them off the ARM64 runner.
+  lint:
+    name: Lint
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: ShellCheck
+        run: shellcheck e2e/run.sh e2e/run-docker.sh e2e/scenarios.sh e2e/scripts/*.sh
+
       # Catch a broken pipeline definition in seconds, before the e2e jobs spend
       # minutes discovering it. Also asserts `parallel:` still expands as expected.
       - name: Lint the e2e pipeline
@@ -128,7 +148,6 @@ jobs:
 
       - name: actionlint
         uses: raven-actions/actionlint@3d39aea434753780c3b3d4a1a31c854b4dbf49d7 # v2.2.0
-      - run: ./gradlew check
 
   # ── glci e2e: the real GitLab pipeline, one job per scenario ────────────
   #
@@ -137,7 +156,7 @@ jobs:
   # separate processes lives here — planner balance, weights parsing and invalid
   # env values are covered far more cheaply by the unit and TestKit suites.
   e2e-glci:
-    needs: [changes, check]
+    needs: [changes, check, lint]
     if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     permissions:
@@ -387,14 +406,14 @@ jobs:
           token: ${{ secrets.ZIZMOR_PAT || github.token }}
 
   # ── aggregate gate: the ONE required status check ──────────────────────
-  # Branch protection requires this single job, not `check`/`e2e`/`zizmor`
+  # Branch protection requires this single job, not `check`/`lint`/`e2e`/`zizmor`
   # individually. On a doc-only change the expensive jobs are skipped, not
   # failed — and a skipped required check would otherwise block the merge
   # forever. This job runs always, and passes when every dependency either
   # succeeded or was skipped, failing only on a real failure or cancellation.
   ci-success:
     name: CI Success
-    needs: [changes, check, e2e-glci, zizmor]
+    needs: [changes, check, e2e-glci, lint, zizmor]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
