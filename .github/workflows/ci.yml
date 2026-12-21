@@ -17,7 +17,7 @@ env:
   GLCI_VERSION: v0.6.0
   # SHA-256 of glci-linux-amd64 at GLCI_VERSION — recompute when bumping the version.
   GLCI_SHA256: 13bf64e8f33363b7b6a86a6c2367446f318920afc18dbabe08e0a515383c7937
-  JAVA_VERSION: "17"
+  JAVA_VERSION: "25"
 
 jobs:
   # ── gate: does this change touch anything that needs building/testing? ───
@@ -169,13 +169,6 @@ jobs:
             name: planDetail=OFF does not disable sharding
             nodes: 3
             plan_detail: "OFF"
-          # The consumer runs the image's own Gradle, so this genuinely varies the
-          # version under test — the root wrapper would otherwise pin one version
-          # and make every image identical.
-          - id: E-15
-            name: a newer Gradle than the 8.11 floor
-            nodes: 3
-            image: gradle:8.14-jdk17
     name: "e2e ${{ matrix.id }}: ${{ matrix.name }}"
     steps:
       # On a pull_request, actions/checkout defaults to the ephemeral
@@ -236,7 +229,6 @@ jobs:
           PLAN_DETAIL: ${{ matrix.plan_detail }}
           FAIL_MODULE: ${{ matrix.fail_module }}
           EXPECT_FAIL: ${{ matrix.expect_fail }}
-          SCENARIO_IMAGE: ${{ matrix.image }}
         run: |
           set -euo pipefail
           rm -rf e2e/build
@@ -252,7 +244,7 @@ jobs:
           # EMPTY project dir, so there is no ./gradlew to run. The default --dirty
           # is what carries the sed-patched .gitlab-ci.yml above into the clone.
           args=(run --file e2e/.gitlab-ci.yml)
-          args+=(--image "${SCENARIO_IMAGE:-gradle:8.11-jdk17}")
+          args+=(--image "gradle:9.9.4-jdk25@sha256:252142bf1c383d09281569bafad41e4cd4e5bb1e08f275fe3e735adb761e20e4")
           args+=(--env "SHARDWISE_E2E_NODE_TOTAL=$NODES")
           [[ -n "$WEIGHTS" ]]     && args+=(--env "SHARDWISE_E2E_WEIGHTS=$WEIGHTS")
           [[ -n "$PLAN_DETAIL" ]] && args+=(--env "SHARDWISE_E2E_PLAN_DETAIL=$PLAN_DETAIL")

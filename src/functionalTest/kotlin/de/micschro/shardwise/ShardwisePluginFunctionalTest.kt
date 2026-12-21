@@ -238,10 +238,10 @@ class ShardwisePluginFunctionalTest {
         )
     }
 
-    @ParameterizedTest
-    @ValueSource(strings = ["8.11", "8.14.3", "9.6.1"])
-    fun `works across supported Gradle versions`(gradleVersion: String) {
+    @Test
+    fun `works on the supported Gradle version`() {
         writeExampleProject()
+        val gradleVersion = "9.9.4"
         val result = runner(1, 3, gradleVersion = gradleVersion).build()
         assertTrue(
             result.output.contains("Configuration cache entry stored") ||
@@ -396,13 +396,12 @@ class ShardwisePluginFunctionalTest {
     @Test
     fun `plugin is incompatible with isolated projects by design`() {
         writeExampleProject()
-        // Pinned to 9.6.1: on older Gradle binaries the isolated-projects
-        // failure output contains neither "Isolated Projects" nor "allprojects", so the
-        // assertion below is unreliable there regardless of which Gradle invokes this suite.
+        // Pinned to the supported floor (9.9.4) so the assertion does not depend on
+        // the Gradle that invokes this suite.
         val result = runnerWithEnv(
             baseEnv() + mapOf("CI_NODE_INDEX" to "1", "CI_NODE_TOTAL" to "2"),
             listOf("test", "--configuration-cache", "-Dorg.gradle.unsafe.isolated-projects=true"),
-            gradleVersion = "9.6.1"
+            gradleVersion = "9.9.4"
         ).buildAndFail()
         assertTrue(
             result.output.contains("Isolated Projects") || result.output.contains("allprojects"),

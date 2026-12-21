@@ -10,7 +10,7 @@ configuration cache.
 
 ## Prerequisites
 
-- **JDK 17+** on `JAVA_HOME` (no toolchain auto-provisioning configured).
+- **JDK 25** on `JAVA_HOME` (no toolchain auto-provisioning configured).
 - Write access to a checkout of the project.
 
 ## Step 1 — Build & test
@@ -19,13 +19,13 @@ Three commands cover the three test layers:
 
 ```bash
 ./gradlew test              # unit tests (pure planning logic + ProjectBuilder glue tests)
-./gradlew functionalTest    # TestKit tests: real multi-module builds, Gradle version matrix
+./gradlew functionalTest    # TestKit tests: real multi-module builds on Gradle 9.9.4
 ./gradlew check             # everything above + apiCheck + validatePlugins — run before a PR
 ```
 
-Functional tests download Gradle distributions (8.11, 8.14.x, 9.x) on first
-run. They are the source of truth for plugin behaviour — run them for any change
-to `ShardwisePlugin`, the planner services, or `NodeEnvValueSource`.
+Functional tests run against the supported Gradle distribution (9.9.4),
+downloaded on first run. They are the source of truth for plugin behaviour — run
+them for any change to `ShardwisePlugin`, the planner services, or `NodeEnvValueSource`.
 
 ## Step 2 — Pick the right test layer
 
@@ -38,8 +38,8 @@ design is documented in [docs/how-it-works.md](docs/how-it-works.md).
 Put new tests at the cheapest level that catches the regression: unit tests on
 the pure core first (LPT invariants, weights parsing, env validation), then
 `ShardwisePluginApplyTest` with ProjectBuilder for apply-time behaviour, and
-`functionalTest` only for what needs a real build (configuration cache, the
-Gradle version matrix).
+`functionalTest` only for what needs a real build (configuration cache, real
+Gradle builds on the supported floor).
 
 ## Step 3 — Respect the hard rules
 
@@ -68,8 +68,8 @@ providers). Every functional test asserts that the configuration cache engages
 
 ### Step 3d — Stay within the minimum Gradle API
 
-Main sources compile against `gradle-api:8.11` (`compileOnly`). Don't use Gradle
-APIs newer than 8.11 in `src/main`.
+Main sources compile against the wrapper's Gradle API (9.9.4, `compileOnly`).
+Don't use Gradle APIs newer than 9.9.4 in `src/main`.
 
 ### Step 3e — Breaking changes and deprecation
 
@@ -108,6 +108,6 @@ reproducer.
   configuration cache engages — keep it that way.
 - **Don't change planning or skipping logic without a test that demonstrates
   coverage is preserved.** Every default must err toward running.
-- **Don't use Gradle APIs newer than 8.11 in `src/main`.** Main sources compile
-  against `gradle-api:8.11` (`compileOnly`). A newer API will fail at runtime
-  for consumers on 8.11.
+- **Don't use Gradle APIs newer than 9.9.4 in `src/main`.** Main sources compile
+  against the wrapper's Gradle API (9.9.4, `compileOnly`). A newer API will fail
+  at runtime for consumers on 9.9.4.

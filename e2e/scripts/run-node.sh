@@ -25,7 +25,7 @@ repo_root="${CI_PROJECT_DIR:-$(git rev-parse --show-toplevel)}"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
-cp -r "$repo_root/e2e/consumer" "$work/consumer"
+cp -R "$repo_root/e2e/consumer" "$work/consumer"
 consumer="$work/consumer"
 
 log_dir="$repo_root/e2e/build/logs"
@@ -74,10 +74,8 @@ class ShardwiseE2EFailureTest {
 JAVA
 fi
 
-# Use the image's own Gradle, not the root wrapper. The wrapper pins one exact
-# version, which would silently override the image and make the version matrix
-# test nothing — every image would run the same Gradle, and each node would
-# re-download that distribution.
+# Use the image's own Gradle, not the root wrapper, so e2e exercises the
+# official Gradle 9.9.4 / Java 25 image directly.
 gradle_bin="$(command -v gradle || echo "$repo_root/gradlew")"
 
 "$gradle_bin" "${gradle_args[@]}" | tee "$log_dir/node-$CI_NODE_INDEX.log"
