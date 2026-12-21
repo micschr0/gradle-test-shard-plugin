@@ -4,6 +4,19 @@ All notable changes to this project are documented here. This project follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Pre-1.0, the public
 API may change between minor versions; every break is listed under its release.
 
+## [0.4.5](https://github.com/micschr0/gradle-test-shard-plugin/compare/v0.4.4...v0.4.5) (2026-12-21)
+
+
+### 🔧 CI
+
+* **deps:** bump actions/attest-build-provenance to v4.2.2 ([#50](https://github.com/micschr0/gradle-test-shard-plugin/issues/50)) ([cab771d](https://github.com/micschr0/gradle-test-shard-plugin/commit/cab771d7cf66a9e35d61b7d8d42c1950c05657cc))
+* **deps:** bump actions/cache to v6.1.0 ([#54](https://github.com/micschr0/gradle-test-shard-plugin/issues/54)) ([4fb36ce](https://github.com/micschr0/gradle-test-shard-plugin/commit/4fb36ce855447400f27590b4b361304140e43591))
+* **deps:** bump actions/download-artifact to v8.0.2 ([#55](https://github.com/micschr0/gradle-test-shard-plugin/issues/55)) ([b0055fe](https://github.com/micschr0/gradle-test-shard-plugin/commit/b0055fe194f77969303ce25fcd04236849fb0728))
+* **deps:** bump actions/upload-artifact to v7.0.2 ([#56](https://github.com/micschr0/gradle-test-shard-plugin/issues/56)) ([4ff5b46](https://github.com/micschr0/gradle-test-shard-plugin/commit/4ff5b4601e2dd86c42f680a4c47e029b1d77826f))
+* **deps:** sweep non-major GitHub Actions updates ([#52](https://github.com/micschr0/gradle-test-shard-plugin/issues/52)) ([505977a](https://github.com/micschr0/gradle-test-shard-plugin/commit/505977ab3c144da3196293029c1359df10950d9e))
+* **deps:** update create-github-app-token to v3.5.0 ([#51](https://github.com/micschr0/gradle-test-shard-plugin/issues/51)) ([66a1a71](https://github.com/micschr0/gradle-test-shard-plugin/commit/66a1a71b17a0a7ec72e69df56782f635d7c41cb1))
+* **deps:** update github/codeql-action to v4.39.7 ([#49](https://github.com/micschr0/gradle-test-shard-plugin/issues/49)) ([0850032](https://github.com/micschr0/gradle-test-shard-plugin/commit/0850032fd1cdc9ab1284fe6876b0a759fef3b1a9))
+
 ## [0.4.4](https://github.com/micschr0/gradle-test-shard-plugin/compare/v0.4.3...v0.4.4) (2026-08-11)
 
 
