@@ -6,14 +6,14 @@ ktlint = "15.0.1"
 binary-compatibility-validator = "0.18.2"
 plugin-publish = "2.2.1"
 sigstore = "2.4.0"
-gradleApi = "8.11.1"          # minimum supported Gradle API (binary-compat floor)
+# BCV 0.18.2 pins ASM 9.6, which cannot read Java 25 class files (major 69).
+asm = "9.11.1"
 junitBom = "6.1.3"
 # Targets JUnit Platform 1.x; empirically validated under junit-bom 6.1.3.
 jqwik = "1.10.2"
 kover = "0.9.11"
 
 [libraries]
-gradle-api = { module = "dev.gradleplugins:gradle-api", version.ref = "gradleApi" }
 junit-bom = { module = "org.junit:junit-bom", version.ref = "junitBom" }
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
 junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }

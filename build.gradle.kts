@@ -16,16 +16,25 @@ version = "0.4.5" // x-release-please-version
 
 kotlin {
     explicitApi()
-    jvmToolchain(17)
+    jvmToolchain(25)
     compilerOptions {
         freeCompilerArgs.addAll("-jvm-default=enable", "-Xjsr305=strict")
     }
 }
 
 // java-gradle-plugin puts gradleApi() on the api configuration → leaks downstream.
-// For redistributed plugins remove it and pin against the MINIMUM supported Gradle API.
+// Remove it there and compile against the wrapper's Gradle API via compileOnly.
 configurations.named("api") {
     dependencies.removeIf { it is FileCollectionDependency }
+}
+
+// BCV 0.18.2 pins ASM 9.6, which rejects Java 25 class files (major 69).
+// Force a Java-25-capable ASM on BCV's private validation classpath only.
+configurations.matching { it.name.startsWith("bcv-rt-jvm-cp") }.configureEach {
+    resolutionStrategy.force(
+        "org.ow2.asm:asm:${libs.versions.asm.get()}",
+        "org.ow2.asm:asm-tree:${libs.versions.asm.get()}",
+    )
 }
 
 repositories {
@@ -34,7 +43,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly(libs.gradle.api)
+    compileOnly(gradleApi())
     // Only for ProjectBuilder tests; does not leak downstream (test configurations are not published).
     testImplementation(gradleApi())
     testImplementation(platform(libs.junit.bom))
