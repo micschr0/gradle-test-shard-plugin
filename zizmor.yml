@@ -8,3 +8,11 @@ rules:
   superfluous-actions:
     ignore:
       - ci.yml          # every step is load-bearing per comments in the workflow
+
+  # zizmor 1.30+ recommends `$/.github/...` for local action refs, but
+  # actionlint 1.7.12 (the latest release) rejects that syntax. Drop this
+  # ignore once actionlint parses self-repository refs.
+  self-repository:
+    ignore:
+      - ci.yml
+      - release.yml
