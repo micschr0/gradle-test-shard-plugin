@@ -50,8 +50,13 @@
     },
     {
       "description": "Group code-quality tools",
-      "matchPackageNames": ["/^io\\.gitlab\\.arturbosch\\.detekt/", "/^org\\.jlleitschuh\\.gradle\\.ktlint/"],
+      "matchPackageNames": ["/^dev\\.detekt/", "/^org\\.jlleitschuh\\.gradle\\.ktlint/"],
       "groupName": "code-quality"
+    },
+    {
+      "description": "Detekt prerelease exception is limited to 2.0.0-alpha.8; all other prereleases stay excluded",
+      "matchPackageNames": ["/^dev\\.detekt/"],
+      "allowedVersions": "/^\\d+\\.\\d+\\.\\d+$|^2\\.0\\.0-alpha\\.8$/"
     },
     {
       "description": "Automerge non-major Gradle/dependency updates (CI is the gate)",
