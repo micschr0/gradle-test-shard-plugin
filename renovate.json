@@ -4,7 +4,9 @@
   "prCreation": "immediate",
   "rebaseWhen": "never",
   "labels": ["dependencies"],
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "platformAutomerge": true,
   "timezone": "Europe/Berlin",
   "osvVulnerabilityAlerts": true,
