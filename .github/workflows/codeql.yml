@@ -28,7 +28,7 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: read
-      security-events: write # analyze@v3 uploads SARIF to code scanning
+      security-events: write # analyze@v4 uploads SARIF to code scanning
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -39,7 +39,7 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - uses: github/codeql-action/init@02c5e83432fe5497fd85b873b6c9f16a8578e1d9 # v3.37.0
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           languages: java-kotlin
           # autobuild hooks the Kotlin daemon, whose extractor rejects Kotlin 2.4.10
@@ -47,4 +47,4 @@ jobs:
           # extracts from source directly and sidesteps the compiler interceptor.
           build-mode: none
 
-      - uses: github/codeql-action/analyze@02c5e83432fe5497fd85b873b6c9f16a8578e1d9 # v3.37.0
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
