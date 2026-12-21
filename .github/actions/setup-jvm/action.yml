@@ -7,7 +7,7 @@ description: >-
 inputs:
   java-version:
     description: Temurin JDK version to provision.
-    default: "17"
+    default: "25"
   cache-read-only:
     description: >-
       Pass-through to setup-gradle cache-read-only. Leave unset to write the

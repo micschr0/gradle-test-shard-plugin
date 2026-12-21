@@ -9,14 +9,14 @@
 #
 # Scenario knobs (see e2e/README.md):
 #   NODE_TOTAL             number of parallel shard-test nodes   (default 3)
-#   IMAGE                  Gradle image to run in                (default gradle:8.11-jdk17)
+#   IMAGE                  Gradle image to run in                (default gradle:9.9.4-jdk25)
 #   SHARDWISE_E2E_EXPECT_FAIL=1   the pipeline is expected to FAIL; passing is the error
 #   SKIP_CLEANUP=1         keep artifacts from the previous run
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
 PROJECT_DIR="$(pwd)"
-IMAGE="${IMAGE:-gradle:8.11-jdk17}"
+IMAGE="${IMAGE:-gradle:9.9.4-jdk25@sha256:252142bf1c383d09281569bafad41e4cd4e5bb1e08f275fe3e735adb761e20e4}"
 NODE_TOTAL="${NODE_TOTAL:-3}"
 CACHE_DIR="$PROJECT_DIR/.gradle-cache"
 

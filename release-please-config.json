@@ -5,6 +5,7 @@
       "release-type": "simple",
       "package-name": "gradle-shardwise-plugin",
       "include-component-in-tag": false,
+      "bump-minor-pre-major": true,
       "extra-files": [
         "build.gradle.kts",
         "e2e/consumer/build.gradle.kts",

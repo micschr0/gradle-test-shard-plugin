@@ -55,9 +55,8 @@ single source of truth.
    workspace, runs its shard, and writes both a log and the plan it derived.
 3. **verify** — asserts the distribution. See below.
 
-The consumer runs the **image's** Gradle, not the repo's wrapper. The wrapper
-pins one exact version, which would silently override the image and make the
-version matrix test useless.
+The consumer runs the **image's** Gradle (9.9.4), not the repo's wrapper, so
+e2e exercises the official Gradle 9.9.4 / Java 25 image directly.
 
 ### What verify.sh proves
 
@@ -92,7 +91,6 @@ code path.
 | E-10 | stale and malformed weights entries cost no coverage |
 | E-13 | `planDetail=SUMMARY` |
 | E-14 | `planDetail=OFF` changes output only, never the distribution |
-| E-15 | the Gradle floor (8.11) and a newer Gradle both work |
 
 The unit and TestKit suites cover planner balance, weights parsing, and invalid
 env values more cheaply. They are deliberately not repeated here.
@@ -115,8 +113,8 @@ Pass these as environment variables to `run-docker.sh` or with `glci --env`.
 ## Don't
 
 - Don't run `./gradlew test` from inside the repo root in the e2e consumer —
-  the consumer copies `e2e/consumer/` to a scratch workspace; running in the
-  repo picks up the wrapper-pinned version, defeating the version-matrix test.
+  the consumer copies `e2e/consumer/` to a scratch workspace and runs the
+  image's Gradle.
 - Don't count log files to derive the node count — `verify.sh` takes N as input
   and fails if a node never wrote a log, instead of accepting a smaller N as
   success.

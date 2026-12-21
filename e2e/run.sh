@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Runs the Shardwise e2e pipeline via Docker with host networking.
 # Simulates GitLab CI stages (build → test → verify) in isolated containers
-# using the official gradle:8.11-jdk17 image.
+# using the official gradle:9.9.4-jdk25 image.
 #
 # Requires: Docker daemon running.
 set -euo pipefail

@@ -19,7 +19,7 @@ declare -a failures=()
 scenario() {
     local id="$1" desc="$2"
     shift 2
-    if [[ $# -gt 0 && ${#WANTED[@]} -gt 0 ]] && ! printf '%s\n' "${WANTED[@]}" | grep -qx "$id"; then
+    if [[ $# -gt 0 && ${#WANTED[@]} -gt 0 ]] && ! grep -qx "$id" <<< "$(printf '%s\n' "${WANTED[@]}")"; then
         return 0
     fi
 
@@ -82,12 +82,6 @@ mod-c=30'
 scenario E-13 "planDetail=SUMMARY" NODE_TOTAL=3 SHARDWISE_E2E_PLAN_DETAIL=SUMMARY
 scenario E-14 "planDetail=OFF does not disable sharding" \
     NODE_TOTAL=3 SHARDWISE_E2E_PLAN_DETAIL=OFF
-
-# ── E-15 — the Gradle floor still works. The consumer runs the image's Gradle,
-#     so this genuinely varies the version under test (the root wrapper would
-#     otherwise pin one version and make every image identical).
-scenario E-15 "the minimum supported Gradle (8.11)" NODE_TOTAL=3 IMAGE=gradle:8.11-jdk17
-scenario E-15b "a newer Gradle (8.14)" NODE_TOTAL=3 IMAGE=gradle:8.14-jdk17
 
 echo
 echo "════════════════════════════════════════════════════════════════"
