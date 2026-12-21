@@ -6,10 +6,22 @@ API may change between minor versions; every break is listed under its release.
 
 ## [0.5.0](https://github.com/micschr0/gradle-test-shard-plugin/compare/v0.4.5...v0.5.0) (2026-12-21)
 
-
 ### ⚠ BREAKING CHANGES
 
+* **compatibility floor:** Shardwise 0.5.0 raises the Compatibility Floor to Gradle 9.9.4 and Java 25 LTS. The plugin is compiled against the Gradle 9.9.4 wrapper API and targets Java 25 bytecode; Gradle versions before 9.9.4 and Java versions before 25 are no longer supported.
 * raise compatibility floor to Gradle 9.9.4 and Java 25 ([#59](https://github.com/micschr0/gradle-test-shard-plugin/issues/59))
+
+### Migration
+
+1. Update the Gradle wrapper to 9.9.4.
+2. Run Gradle on JDK 25 (set `JAVA_HOME` or your CI Java version to 25).
+3. Bump `id("de.micschro.shardwise")` to version `0.5.0`.
+
+The plugin ID, `shardwise {}` DSL, weights format, and public API are unchanged. See [Migrating to 0.5.0](https://github.com/micschr0/gradle-test-shard-plugin/blob/main/docs/migration-0.5.md) for the full guide.
+
+### End of life
+
+**0.4.x is end-of-life immediately after 0.5.0.** No further fixes, security updates, or backports will ship for 0.4.x. Versions 0.4.4 and 0.4.5 remain published as a frozen fallback for builds that cannot move to Gradle 9.9.4 and Java 25.
 
 ### 📚 Documentation
 
@@ -20,24 +32,6 @@ API may change between minor versions; every break is listed under its release.
 
 * **deps:** upgrade manual tools and plugins to latest stable ([#57](https://github.com/micschr0/gradle-test-shard-plugin/issues/57)) ([70673fb](https://github.com/micschr0/gradle-test-shard-plugin/commit/70673fbee094fbaec4959300042505fb77a9c623))
 * raise compatibility floor to Gradle 9.9.4 and Java 25 ([#59](https://github.com/micschr0/gradle-test-shard-plugin/issues/59)) ([ed5e7e5](https://github.com/micschr0/gradle-test-shard-plugin/commit/ed5e7e5161ae3348ccbc23b63aaa3c04b210a917))
-
-## [Unreleased]
-
-### ⚠ BREAKING CHANGES
-
-* **compatibility floor:** Shardwise 0.5.0 requires Gradle 9.9.4 or later and Java 25 LTS. The plugin is compiled against the Gradle 9.9.4 API and targets Java 25 bytecode; Gradle versions before 9.9.4 and Java versions before 25 are no longer supported.
-
-### Migration
-
-1. Update the Gradle wrapper to 9.9.4.
-2. Run Gradle on JDK 25 (set `JAVA_HOME` or your CI Java version to 25).
-3. Bump `id("de.micschro.shardwise")` to version `0.5.0`.
-
-The plugin ID, `shardwise {}` DSL, weights format, and public API are unchanged. See [Migrating to 0.5.0](docs/migration-0.5.md) for the full guide.
-
-### End of life
-
-**0.4.x is end-of-life immediately after 0.5.0.** No further fixes, security updates, or backports will ship for 0.4.x. Versions 0.4.4 and 0.4.5 remain published as a frozen fallback for builds that cannot move to Gradle 9.9.4 and Java 25.
 
 ## [0.4.5](https://github.com/micschr0/gradle-test-shard-plugin/compare/v0.4.4...v0.4.5) (2026-12-21)
 
