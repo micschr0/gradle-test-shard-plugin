@@ -1,17 +1,16 @@
 [versions]
-kotlin = "2.4.10"
-detekt = "1.23.8"
-ktlint = "14.2.0"
-binary-compatibility-validator = "0.18.1"
-plugin-publish = "2.1.1"
-sigstore = "2.2.0"
+kotlin = "2.5.0"
+# Prerelease exception: 2.0.0-alpha.8 is the only prerelease allowed in this build.
+detekt = "2.0.0-alpha.8"
+ktlint = "15.0.1"
+binary-compatibility-validator = "0.18.2"
+plugin-publish = "2.2.1"
+sigstore = "2.4.0"
 gradleApi = "8.11.1"          # minimum supported Gradle API (binary-compat floor)
 junitBom = "6.1.3"
-# Pinned at 1.9.3 (last release before the Anti-AI clause in 1.10.x; see
-# jqwik.net/release-notes.html). Targets JUnit Platform 1.x, empirically
-# confirmed under junit-bom 6.1.2 (tests green).
-jqwik = "1.10.1"
-kover = "0.9.9"
+# Targets JUnit Platform 1.x; empirically validated under junit-bom 6.1.3.
+jqwik = "1.10.2"
+kover = "0.9.11"
 
 [libraries]
 gradle-api = { module = "dev.gradleplugins:gradle-api", version.ref = "gradleApi" }
@@ -22,7 +21,7 @@ jqwik = { module = "net.jqwik:jqwik", version.ref = "jqwik" }
 
 [plugins]
 kotlinJvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
-detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
+detekt = { id = "dev.detekt", version.ref = "detekt" }
 pluginPublish = { id = "com.gradle.plugin-publish", version.ref = "plugin-publish" }
 sigstore = { id = "dev.sigstore.sign", version.ref = "sigstore" }
 ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlint" }

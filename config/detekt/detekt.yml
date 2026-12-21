@@ -36,13 +36,13 @@ naming:
 complexity:
   TooManyFunctions:
     active: true
-    thresholdInFiles: 15
-    thresholdInClasses: 10
+    allowedFunctionsPerFile: 14
+    allowedFunctionsPerClass: 9
     ignoreDeprecated: true
   LongParameterList:
     active: true
-    functionThreshold: 8
-    constructorThreshold: 10
+    allowedFunctionParameters: 7
+    allowedConstructorParameters: 9
 
 exceptions:
   TooGenericExceptionCaught:
@@ -53,5 +53,7 @@ exceptions:
 performance:
   SpreadOperator:
     active: true
+
+standard-library:
   ForEachOnRange:
     active: true
