@@ -8,8 +8,8 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/micschr0/gradle-test-shard-plugin/ci.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=CI&labelColor=02303A&color=1BA39C)](https://github.com/micschr0/gradle-test-shard-plugin/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/github/v/tag/micschr0/gradle-test-shard-plugin?style=flat-square&logo=gradle&logoColor=white&label=version&labelColor=02303A&color=1BA39C&sort=semver)](https://github.com/micschr0/gradle-test-shard-plugin/releases)
 [![Scorecard](https://img.shields.io/ossf-scorecard/github.com/micschr0/gradle-test-shard-plugin?style=flat-square&logo=securityscorecard&logoColor=white&label=Scorecard&labelColor=02303A&color=1BA39C)](https://scorecard.dev/viewer/?uri=github.com/micschr0/gradle-test-shard-plugin)
-[![Gradle](https://img.shields.io/badge/Gradle-8.11%2B-437291?style=flat-square&logo=gradle&logoColor=white&labelColor=02303A)](https://gradle.org)
-[![JDK](https://img.shields.io/badge/JDK-17%2B-437291?style=flat-square&logo=openjdk&logoColor=white&labelColor=02303A)](https://openjdk.org)
+[![Gradle](https://img.shields.io/badge/Gradle-9.9.4%2B-437291?style=flat-square&logo=gradle&logoColor=white&labelColor=02303A)](https://gradle.org)
+[![JDK](https://img.shields.io/badge/JDK-25%2B-437291?style=flat-square&logo=openjdk&logoColor=white&labelColor=02303A)](https://openjdk.org)
 [![License](https://img.shields.io/github/license/micschr0/gradle-test-shard-plugin?style=flat-square&labelColor=02303A&color=8A9BA3)](LICENSE)
 
 </div>
@@ -44,6 +44,23 @@ Shardwise pays off when all three hold:
 
 Nothing runs off your machine: no SaaS, no network calls, no telemetry.
 Configuration-cache safe. Delete the plugin line and the old behaviour returns.
+
+---
+
+## Upgrading to 0.5.0
+
+**Shardwise 0.5.0 is a breaking release: it requires Gradle 9.9.4 or later and Java 25 LTS.** The plugin is compiled against the Gradle 9.9.4 API and targets Java 25 bytecode, so the JVM that runs Gradle must be Java 25 or later. The plugin ID, `shardwise {}` DSL, weights format, and public API are unchanged.
+
+To upgrade:
+
+1. Update your Gradle wrapper to 9.9.4.
+2. Run Gradle on JDK 25 (`JAVA_HOME`, your CI Java version, or a `gradle:9.9.4-jdk25` container).
+3. Bump `id("de.micschro.shardwise")` to `0.5.0`.
+
+See [Migrating to 0.5.0](docs/migration-0.5.md) for the full guide.
+
+> [!WARNING]
+> **0.4.x is end-of-life immediately after 0.5.0.** No further fixes, security updates, or backports will ship for 0.4.x. Versions 0.4.4 and 0.4.5 remain published as a frozen fallback for builds that cannot move to the new floor.
 
 ---
 
@@ -186,7 +203,8 @@ The task only inspects weights. It never runs a test.
 |------|--------|
 | [Install](docs/install.md) | Apply, configure tasks, any CI provider |
 | [Self-updating weights](docs/self-updating-weights.md) | Generate + auto-refresh `test-weights.properties` |
-| [Migration](docs/tutorial-migrate.md) | Step-by-step, from hand-rolled sharding |
+| [Migrating to 0.5.0](docs/migration-0.5.md) | Gradle 9.9.4 and Java 25 requirements, 0.4.x EOL |
+| [Migration from manual sharding](docs/tutorial-migrate.md) | Step-by-step, from hand-rolled sharding to Shardwise |
 | [Configuration](docs/configuration.md) | `shardwise {}`, `PlanDetail`, plan-only, weights format |
 | [How it works](docs/how-it-works.md) | Greedy-LPT, 4/3 bound, coverage guarantee, rationale |
 | [Troubleshooting](docs/troubleshooting.md) | Verify the split, diagnose gaps and duplicates |
