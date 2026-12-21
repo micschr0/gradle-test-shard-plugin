@@ -1,7 +1,7 @@
 rules:
   stale-action-refs:
     ignore:
-      - codeql.yml      # codeql-action v3 SHAs are the only immutable ref for private-repo CodeQL
+      - codeql.yml      # codeql-action v4 SHAs are the only immutable ref for private-repo CodeQL
       - ci.yml          # no stale refs confirmed by manual audit
       - release.yml     # pinned SHAs confirmed
 
