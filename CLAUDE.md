@@ -9,7 +9,7 @@ nodes via Greedy-LPT bin-packing. See `README.md` for consumer-facing usage.
 - NEVER add public symbols outside `de.micschro.shardwise` — use `internal/`
 - NEVER use `System.getenv()` in `src/main` — use the `ValueSource` API
 - NEVER use `afterEvaluate` or `projectsEvaluated` — breaks configuration cache
-- NEVER use Gradle APIs newer than 8.11 in `src/main` (compiles against `gradle-api:8.11`)
+- NEVER use Gradle APIs newer than 9.9.4 in `src/main` (compiles against the 9.9.4 wrapper Gradle API via `compileOnly`)
 - NEVER skip `functionalTest` for changes to `ShardwisePlugin`, planner services, or `NodeEnvValueSource`
 - NEVER batch unrelated changes in one commit — use work-unit-commits (setup / fix / verify)
 - NEVER add `Co-Authored-By` to commits
@@ -51,13 +51,14 @@ GRADLE_USER_HOME=./.gradle-cache \
 ```
 
 `check` runs: detekt + ktlint (`no-unused-imports` only) + unit tests + functional tests +
-kover (minBound 80%) + apiCheck + validatePlugins.
-`functionalTest` takes ~6 min 25 s. CI needs ≥7 min wall-time.
+kover (minBound 80%) + apiCheck + validatePlugins + verifyConsumerVersion.
+Functional tests run against Gradle 9.9.4 on Java 25. CI needs ≥7 min wall-time.
 
 ## Architecture
 
-**Version:** `0.4.0` | **Plugins:** `java-gradle-plugin` + `com.gradle.plugin-publish` 2.1.1
-**Kotlin:** 2.4.0 | **Gradle:** 9.6.1 | **JVM Toolchain:** 17 | **Min Gradle API:** 8.11
+**Version:** `0.4.5` | **Plugins:** `java-gradle-plugin` + `com.gradle.plugin-publish` 2.2.1
+**Kotlin:** 2.5.0 | **Gradle:** 9.9.4 | **JVM Toolchain:** 25 | **Min Gradle API:** 9.9.4 (wrapper API, Java 25 bytecode)
+**Testing/release tooling:** JUnit BOM 6.1.3, jqwik 1.10.2, sigstore 2.4.0
 
 Two layers, keep them separated:
 
@@ -93,16 +94,15 @@ Pure Core     .internal                     TestShardPlanner, TestWeights, PlanR
 
 | Tool | What it catches | Status |
 |------|-----------------|--------|
-| detekt 1.23.8 | `MaxLineLength`, `MagicNumber`, `ReturnCount`, `ForbiddenComment` | base task — no type resolution (broken on Kotlin 2.4.0) |
-| ktlint 14.2.0 | `no-unused-imports` only (all other rules disabled) | active in `check` |
-| kover 0.9.9 | Line coverage ≥80% | `koverVerify` in `check` |
-| binary-compat-validator 0.18.1 | API surface frozen | `apiCheck` in `check` |
+| detekt 2.0.0-alpha.8 | `MaxLineLength`, `MagicNumber`, `ReturnCount`, `ForbiddenComment` | base `detekt` task in `check` (no type resolution); only allowed prerelease |
+| ktlint 15.0.1 | `no-unused-imports` only (all other rules disabled) | active in `check` |
+| kover 0.9.11 | Line coverage ≥80% | `koverVerify` in `check` |
+| binary-compat-validator 0.18.2 | API surface frozen | `apiCheck` in `check`; ASM 9.11.1 is forced on BCV's private `bcv-rt-jvm-cp*` classpath because BCV 0.18.2 pins ASM 9.6, which rejects Java 25 class files |
 | actionlint | CI workflow validation | manual |
 | zizmor | GHA hardening | `zizmor.yml` |
 
-detekt type-resolution tasks (`detektMain`/`detektTest`) crash on Kotlin 2.4.0.
-Fix is in detekt `2.0.0-alpha.5`. See `plans/2026-07-17-features/04-detekt-2-upgrade/PROPOSAL.md`
-(parked, low priority).
+`check` runs the base `detekt` task, not the optional `detektMain`/`detektTest`
+type-resolution tasks; validate those separately before relying on them.
 
 ## Confirmed Antipatterns (from audit, 2026-07-17)
 
