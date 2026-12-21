@@ -24,6 +24,8 @@ import org.gradle.api.tasks.testing.Test
  * (`CI_NODE_INDEX`/`CI_NODE_TOTAL`, 1-based) via Greedy-LPT bin-packing. Configure through
  * the [ShardwiseExtension] (`shardwise { }`). See the README for usage and guarantees.
  *
+ * Requires Gradle 9.9.4 or later running on Java 25 or later.
+ *
  * @since 0.1.0
  */
 public class ShardwisePlugin : Plugin<Project> {

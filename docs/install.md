@@ -12,20 +12,23 @@ Install the Shardwise Gradle plugin and configure your CI pipeline to run test m
 
 ## Prerequisites
 
-- Gradle 8.11 or later
-- Java 17 or later
+- Gradle 9.9.4 or later
+- Java 25 or later on the JVM that runs Gradle
 - The `shardwise` plugin declaration must live in the **root project** only (never in a module's `build.gradle.kts`)
+
+Shardwise 0.5.0 raised the Compatibility Floor to Gradle 9.9.4 and Java 25.
+For the upgrade steps, see [Migrating to 0.5.0](migration-0.5.md).
 
 ## Step 1 — Apply the plugin
 
 Add the plugin to the root project's `build.gradle.kts`:
 
-*Pre-1.0: breaking changes may occur without a major version bump. See [CHANGELOG](../CHANGELOG.md) for details.*
+*Pre-1.0: breaking changes may occur without a major version bump. See [CHANGELOG](../CHANGELOG.md) for details and [Migrating to 0.5.0](migration-0.5.md) for the 0.5.0 breaking change.*
 
 ```kotlin
 // build.gradle.kts (root project only)
 plugins {
-    id("de.micschro.shardwise") version "0.4.1"
+    id("de.micschro.shardwise") version "0.4.5"
 }
 ```
 
@@ -104,7 +107,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: "17" }
+        with: { distribution: temurin, java-version: "25" }
       - run: ./gradlew test
 ```
 
@@ -145,7 +148,7 @@ Bitbucket uses `BITBUCKET_PARALLEL_STEP` (0-based) and `BITBUCKET_PARALLEL_STEP_
 
 ```yaml
 # bitbucket-pipelines.yml
-image: gradle:8-jdk17
+image: gradle:9.9.4-jdk25
 pipelines:
   default:
     - parallel:
@@ -250,3 +253,5 @@ Every shard must skip some modules and run others. No module should be skipped o
 ## Upgrading
 
 Shardwise is pre-1.0 and does not promise SemVer compatibility. Before bumping the version, read the [CHANGELOG](../CHANGELOG.md), the authoritative record of breaking changes.
+
+Upgrading from 0.4.x to 0.5.0 is a breaking change: 0.5.0 requires Gradle 9.9.4 and Java 25. Follow [Migrating to 0.5.0](migration-0.5.md). 0.4.x is end-of-life immediately after 0.5.0; 0.4.4 and 0.4.5 remain published as a frozen fallback without further fixes.

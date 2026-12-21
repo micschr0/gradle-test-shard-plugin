@@ -21,7 +21,7 @@ module may be skipped everywhere.
 
 ## Prerequisites
 
-- Gradle (the plugin bundles the aggregator task — no Python required)
+- Gradle 9.9.4 or later on Java 25 or later (the plugin bundles the aggregator task — no Python required)
 - A passing `./gradlew test` run that produces JUnit XML results in
   `**/build/test-results/test/`
 
@@ -107,7 +107,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: "17" }
+        with: { distribution: temurin, java-version: "25" }
       - run: ./gradlew test --no-build-cache
       - run: ./gradlew generateTestWeights
       - uses: peter-evans/create-pull-request@v6

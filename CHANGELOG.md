@@ -4,6 +4,24 @@ All notable changes to this project are documented here. This project follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Pre-1.0, the public
 API may change between minor versions; every break is listed under its release.
 
+## [Unreleased]
+
+### ⚠ BREAKING CHANGES
+
+* **compatibility floor:** Shardwise 0.5.0 requires Gradle 9.9.4 or later and Java 25 LTS. The plugin is compiled against the Gradle 9.9.4 API and targets Java 25 bytecode; Gradle versions before 9.9.4 and Java versions before 25 are no longer supported.
+
+### Migration
+
+1. Update the Gradle wrapper to 9.9.4.
+2. Run Gradle on JDK 25 (set `JAVA_HOME` or your CI Java version to 25).
+3. Bump `id("de.micschro.shardwise")` to version `0.5.0`.
+
+The plugin ID, `shardwise {}` DSL, weights format, and public API are unchanged. See [Migrating to 0.5.0](docs/migration-0.5.md) for the full guide.
+
+### End of life
+
+**0.4.x is end-of-life immediately after 0.5.0.** No further fixes, security updates, or backports will ship for 0.4.x. Versions 0.4.4 and 0.4.5 remain published as a frozen fallback for builds that cannot move to Gradle 9.9.4 and Java 25.
+
 ## [0.4.5](https://github.com/micschr0/gradle-test-shard-plugin/compare/v0.4.4...v0.4.5) (2026-12-21)
 
 
@@ -72,14 +90,6 @@ API may change between minor versions; every break is listed under its release.
 ### 📦 Build
 
 * drop removed kotlin.incremental.useClasspathSnapshot property ([#16](https://github.com/micschr0/gradle-test-shard-plugin/issues/16)) ([057a706](https://github.com/micschr0/gradle-test-shard-plugin/commit/057a7064b14bcf977370344e61aa285d7be67591))
-
-## [Unreleased]
-
-### 🔧 CI
-
-- Sign release jars: wire the Sigstore tasks into `publishPlugins` and emit the
-  bundles into `build/libs`, then fail the release if any jar lacks a bundle
-  (v0.4.0 and v0.4.1 shipped unsigned)
 
 ## [0.4.1] — 2026-07-22
 

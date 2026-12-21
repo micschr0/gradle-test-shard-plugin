@@ -37,6 +37,8 @@ Serial test time is ~2167s. Balanced across 3 nodes, the target is roughly ~750s
 
 You need no project this size to follow along. Every step shows the command and its expected output, so you can replicate the behaviour on your own build.
 
+> **Requirements:** Shardwise 0.5.0 requires Gradle 9.9.4 and Java 25; the examples pin 0.4.5. See [Migrating to 0.5.0](migration-0.5.md) before upgrading an existing 0.4.x build.
+
 ---
 
 ## Subgoal 1 — Capture the current distribution to a baseline
@@ -79,7 +81,7 @@ In your root `build.gradle.kts`:
 ```kotlin
 plugins {
     // ... your existing plugins
-    id("de.micschro.shardwise") version "0.4.1"
+    id("de.micschro.shardwise") version "0.4.5"
 }
 ```
 
@@ -106,7 +108,7 @@ Notice which tasks ran: shard 1's deterministic plan assigned `:services:checkou
 
 ### If you see "Plugin 'de.micschro.shardwise' not found"
 
-You likely declared `id("de.micschro.shardwise") version "0.4.1"` in `plugins {}` but the plugin portal isn't in your `pluginManagement {}` repositories. Check your `settings.gradle.kts`:
+You likely declared `id("de.micschro.shardwise") version "0.4.5"` in `plugins {}` but the plugin portal isn't in your `pluginManagement {}` repositories. Check your `settings.gradle.kts`:
 
 ```kotlin
 pluginManagement {
