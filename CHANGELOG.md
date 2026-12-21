@@ -4,6 +4,23 @@ All notable changes to this project are documented here. This project follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Pre-1.0, the public
 API may change between minor versions; every break is listed under its release.
 
+## [0.5.0](https://github.com/micschr0/gradle-test-shard-plugin/compare/v0.4.5...v0.5.0) (2026-12-21)
+
+
+### ⚠ BREAKING CHANGES
+
+* raise compatibility floor to Gradle 9.9.4 and Java 25 ([#59](https://github.com/micschr0/gradle-test-shard-plugin/issues/59))
+
+### 📚 Documentation
+
+* document 0.5.0 breaking change, migration, ADR and 0.4.x EOL ([1bb46e4](https://github.com/micschr0/gradle-test-shard-plugin/commit/1bb46e48548fcdbdddfd176becbb55af8f9b2d30))
+
+
+### 📦 Build
+
+* **deps:** upgrade manual tools and plugins to latest stable ([#57](https://github.com/micschr0/gradle-test-shard-plugin/issues/57)) ([70673fb](https://github.com/micschr0/gradle-test-shard-plugin/commit/70673fbee094fbaec4959300042505fb77a9c623))
+* raise compatibility floor to Gradle 9.9.4 and Java 25 ([#59](https://github.com/micschr0/gradle-test-shard-plugin/issues/59)) ([ed5e7e5](https://github.com/micschr0/gradle-test-shard-plugin/commit/ed5e7e5161ae3348ccbc23b63aaa3c04b210a917))
+
 ## [Unreleased]
 
 ### ⚠ BREAKING CHANGES
