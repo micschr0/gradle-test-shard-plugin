@@ -17,7 +17,7 @@
     "automerge": false
   },
   "lockFileMaintenance": {
-    "enabled": true,
+    "enabled": false,
     "automerge": true,
     "schedule": ["after 8am and before 6pm on Sunday"]
   },
