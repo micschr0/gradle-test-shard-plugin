@@ -4,6 +4,13 @@ All notable changes to this project are documented here. This project follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Pre-1.0, the public
 API may change between minor versions; every break is listed under its release.
 
+## [0.5.1](https://github.com/micschr0/gradle-test-shard-plugin/compare/v0.5.0...v0.5.1) (2026-12-27)
+
+
+### 🐛 Bug Fixes
+
+* **renovate:** request workflows permission for app token ([#61](https://github.com/micschr0/gradle-test-shard-plugin/issues/61)) ([387d51a](https://github.com/micschr0/gradle-test-shard-plugin/commit/387d51a34ba07b161830bed37fd0fafd340a7dc4))
+
 ## [0.5.0](https://github.com/micschr0/gradle-test-shard-plugin/compare/v0.4.5...v0.5.0) (2026-12-21)
 
 ### ⚠ BREAKING CHANGES
