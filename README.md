@@ -73,7 +73,7 @@ file.
 ```kotlin
 // root build.gradle.kts
 plugins {
-  id("de.micschro.shardwise") version "0.5.1" // x-release-please-version
+  id("de.micschro.shardwise") version "0.5.2" // x-release-please-version
 }
 ```
 

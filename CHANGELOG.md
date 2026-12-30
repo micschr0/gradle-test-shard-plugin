@@ -4,6 +4,13 @@ All notable changes to this project are documented here. This project follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Pre-1.0, the public
 API may change between minor versions; every break is listed under its release.
 
+## [0.5.2](https://github.com/micschr0/gradle-test-shard-plugin/compare/v0.5.1...v0.5.2) (2026-12-30)
+
+
+### 📚 Documentation
+
+* use Shardwise 0.5.1 in the installation guide ([#67](https://github.com/micschr0/gradle-test-shard-plugin/issues/67)) ([3b714ac](https://github.com/micschr0/gradle-test-shard-plugin/commit/3b714ac84724d8c52803acab78a2aa63c94caafb))
+
 ## [0.5.1](https://github.com/micschr0/gradle-test-shard-plugin/compare/v0.5.0...v0.5.1) (2026-12-27)
 
 
